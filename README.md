@@ -1,40 +1,24 @@
-# 🚀 VPS 综合测试工具
+# 🚀 VPS 综合性能测试脚本（weiruan-vps）
 
-<div align="center">
+[![Stars](https://img.shields.io/github/stars/weiruankeji2025/weiruan-vps)](https://github.com/weiruankeji2025/weiruan-vps)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![官网](https://img.shields.io/badge/官网-weiruan.org-blue.svg)](https://weiruan.org)
 
-![Version](https://img.shields.io/badge/version-1.0-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Platform](https://img.shields.io/badge/platform-Linux-orange.svg)
+威软科技出品的 VPS 综合性能测试工具：一条命令测完系统、CPU、内存、磁盘与网络，并自动生成 Markdown 测试报告。
 
-**威软科技出品 - 专业的VPS性能测试工具**
+## 功能亮点
 
-一键测试您的VPS服务器性能,生成精美的测试报告
+- 📊 **全面测试**：系统信息（系统/内核/架构/CPU/内存/磁盘/虚拟化/运行时间）、CPU 单核与多核、内存读写、磁盘 I/O 读写、网络（公网 IP、地理位置、运营商、到百度/腾讯云/阿里云/Google 的延迟、国际节点下载速度）
+- 🎯 **智能评分**：各项目自动评级（优秀/良好/一般），如 CPU 单核 <10s、磁盘 >500 MB/s（SSD）、延迟 <50ms 为优秀
+- 📝 **Markdown 报告**：测试后在当前目录生成 `vps_test_report_YYYYMMDD_HHMMSS.md`，终端同步显示完整报告
+- 🛠️ **自动依赖**：自动检测并安装 `curl`、`wget`、`bc`、`sysstat`，开箱即用
+- 🎨 **精美界面**：色彩分明的终端输出，测试过程一目了然
 
-[功能特性](#-功能特性) •
-[快速开始](#-快速开始) •
-[测试项目](#-测试项目) •
-[使用说明](#-使用说明) •
-[示例报告](#-示例报告)
+## 安装 / 使用
 
-</div>
+系统要求：Linux（Ubuntu / Debian / CentOS / RHEL 等），需要 root 权限与网络连接。
 
----
-
-## ✨ 功能特性
-
-- 🎨 **精美界面** - 色彩分明的终端输出，测试过程一目了然
-- 📊 **全面测试** - 涵盖系统信息、CPU、内存、磁盘、网络等全方位性能测试
-- 🎯 **智能评分** - 根据测试结果自动评估性能等级
-- 📝 **Markdown报告** - 自动生成格式化的Markdown测试报告
-- ⚡ **速度适中** - 测试时间控制在合理范围，快速获得结果
-- 🔒 **真实可靠** - 采用业界标准的测试方法，结果真实可信
-- 🛠️ **自动依赖** - 自动检测并安装所需依赖，开箱即用
-
----
-
-## 🚀 快速开始
-
-### 一键测试命令
+一键测试：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/weiruankeji2025/weiruan-vps/main/vps_test.sh | sudo bash
@@ -46,310 +30,25 @@ curl -fsSL https://raw.githubusercontent.com/weiruankeji2025/weiruan-vps/main/vp
 wget -qO- https://raw.githubusercontent.com/weiruankeji2025/weiruan-vps/main/vps_test.sh | sudo bash
 ```
 
-### 手动安装
+手动安装：
 
 ```bash
-# 克隆仓库
 git clone https://github.com/weiruankeji2025/weiruan-vps.git
 cd weiruan-vps
-
-# 添加执行权限
 chmod +x vps_test.sh
-
-# 运行测试
 sudo ./vps_test.sh
 ```
 
----
+常见问题：提示需要 root 权限时用 `sudo` 运行；网络测试失败先检查服务器外网与 ICMP 是否被限制；依赖安装失败可手动 `apt-get install -y curl wget bc sysstat`（CentOS/RHEL 用 `yum`）；磁盘测试异常请确保 `/tmp` 至少有 2GB 空间。
 
-## 📋 测试项目
+> 与同类脚本的区别：本仓库是**综合性能测试**（硬件与网络跑分）；只想测流媒体解锁请用 [weiruan-vps-test](https://github.com/weiruankeji2025/weiruan-vps-test)；更多运维脚本合集见 [weiruan-scripts](https://github.com/weiruankeji2025/weiruan-scripts)。
 
-### 1. 📊 系统信息检测
-- 操作系统版本
-- 内核版本
-- 系统架构
-- CPU型号、核心数、频率
-- 内存容量和使用情况
-- 磁盘容量和使用情况
-- 虚拟化类型检测
-- 系统运行时间
+## 相关项目
 
-### 2. 🔥 CPU 性能测试
-- **单核性能测试** - 通过圆周率计算测试单核计算能力
-- **多核性能测试** - 通过并行压缩测试多核协作能力
-- 自动评分：优秀/良好/一般
+- 🧰 [威软工具箱](https://weiruan.org/index.php/tools/) — 威软科技全部在线工具入口
+- 📺 [weiruan-vps-test](https://github.com/weiruankeji2025/weiruan-vps-test) — 流媒体解锁检测专用脚本（120+ 平台）
+- 🛠️ [weiruan-scripts](https://github.com/weiruankeji2025/weiruan-scripts) — 威软运维脚本合集
 
-### 3. 💾 内存性能测试
-- 内存读写速度测试
-- 实际写入性能评估
-- 性能等级自动判定
+## License
 
-### 4. 💿 磁盘 I/O 性能测试
-- **写入速度测试** - 测试磁盘顺序写入性能
-- **读取速度测试** - 测试磁盘顺序读取性能
-- 自动识别 SSD/HDD 类型
-- 性能等级评估
-
-### 5. 🌐 网络性能测试
-- **公网IP信息** - 获取服务器公网IP
-- **地理位置** - 显示服务器所在国家、地区、城市
-- **运营商信息** - 显示网络服务提供商
-- **延迟测试** - 测试到国内外主要节点的网络延迟
-  - 百度
-  - 腾讯云
-  - 阿里云
-  - Google
-- **下载速度测试** - 测试国际节点下载速度
-
-### 6. 📋 测试总结
-- 测试总耗时统计
-- 完整性能评估
-- Markdown 格式报告生成
-
----
-
-## 📖 使用说明
-
-### 系统要求
-
-- **操作系统**: Linux (支持 Ubuntu, Debian, CentOS, RHEL 等)
-- **权限**: 需要 root 权限
-- **网络**: 需要网络连接以进行网络性能测试
-
-### 依赖项
-
-工具会自动检测并安装以下依赖：
-- `curl` - 网络请求工具
-- `wget` - 文件下载工具
-- `bc` - 数学计算工具
-- `sysstat` - 系统性能监控工具
-
-### 运行步骤
-
-1. **下载脚本**
-   ```bash
-   curl -O https://raw.githubusercontent.com/weiruankeji2025/weiruan-vps/main/vps_test.sh
-   ```
-
-2. **添加执行权限**
-   ```bash
-   chmod +x vps_test.sh
-   ```
-
-3. **运行测试**
-   ```bash
-   sudo ./vps_test.sh
-   ```
-
-4. **查看报告**
-   - 测试完成后会在当前目录生成 `vps_test_report_YYYYMMDD_HHMMSS.md` 文件
-   - 终端会直接显示完整的测试报告
-
----
-
-## 📄 示例报告
-
-测试完成后会生成如下格式的Markdown报告：
-
-```markdown
-# VPS 综合测试报告
-
-> **测试时间**: 2025-12-15 10:30:00
-> **测试工具**: 威软科技测试脚本 V1.0
-
----
-
-## 📊 系统信息
-
-| 项目 | 信息 |
-|------|------|
-| **操作系统** | Ubuntu 22.04.3 LTS |
-| **内核版本** | 5.15.0-89-generic |
-| **系统架构** | x86_64 |
-| **CPU型号** | Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz |
-| **CPU核心** | 4 核 |
-| **CPU频率** | 2400.000 MHz |
-| **总内存** | 8.0Gi |
-| **虚拟化类型** | kvm |
-
-## 🔥 CPU 性能测试
-
-| 测试项目 | 结果 | 评分 |
-|---------|------|------|
-| **单核性能** | 8.523s | 优秀 |
-| **多核性能** | 3.142s | 优秀 |
-
-## 💿 磁盘 I/O 性能测试
-
-| 测试项目 | 结果 | 评分 |
-|---------|------|------|
-| **磁盘写入速度** | 856.3 MB/s | 优秀 (SSD) |
-| **磁盘读取速度** | 1247.8 MB/s | 优秀 (SSD) |
-
-...
-```
-
----
-
-## 🎨 界面展示
-
-测试过程中的终端输出效果：
-
-```
-  ██╗   ██╗██████╗ ███╗   ███╗    ████████╗███████╗███╗   ██╗████████╗
-  ██║   ██║██╔══██╗████╗ ████║    ╚══██╔══╝██╔════╝████╗  ██║╚══██╔══╝
-  ██║   ██║██████╔╝██╔████╔██║       ██║   █████╗  ██╔██╗ ██║   ██║
-  ╚██╗ ██╔╝██╔═══╝ ██║╚██╔╝██║       ██║   ██╔══╝  ██║╚██╗██║   ██║
-   ╚████╔╝ ██║     ██║ ╚═╝ ██║       ██║   ███████╗██║ ╚████║   ██║
-    ╚═══╝  ╚═╝     ╚═╝     ╚═╝       ╚═╝   ╚══════╝╚═╝  ╚═══╝   ╚═╝
-
-                    威软科技 VPS 综合测试工具 V1.0
-                    https://github.com/weiruankeji2025
-═══════════════════════════════════════════════════════════════
-
-[✓] 依赖检查完成
-
-═══════════════════════════════════════════════════════════════
-[1/6] 系统信息检测
-═══════════════════════════════════════════════════════════════
-操作系统: Ubuntu 22.04.3 LTS
-内核版本: 5.15.0-89-generic
-CPU型号: Intel(R) Xeon(R) CPU E5-2680 v4 @ 2.40GHz
-...
-```
-
----
-
-## 🔧 高级选项
-
-### 自定义测试
-
-如果您想自定义测试项目，可以编辑脚本中的相应函数：
-
-- `test_system_info()` - 系统信息检测
-- `test_cpu()` - CPU性能测试
-- `test_memory()` - 内存性能测试
-- `test_disk_io()` - 磁盘I/O测试
-- `test_network()` - 网络性能测试
-
-### 评分标准调整
-
-脚本中的性能评分标准可以根据实际需求调整，搜索代码中的评分逻辑并修改阈值。
-
----
-
-## 🐛 故障排除
-
-### 常见问题
-
-**Q: 提示 "请使用 root 权限运行此脚本"**
-```bash
-# 使用 sudo 运行
-sudo ./vps_test.sh
-```
-
-**Q: 网络测试失败**
-- 检查服务器是否能正常访问互联网
-- 某些VPS可能限制了ICMP协议，导致ping测试失败
-
-**Q: 依赖安装失败**
-```bash
-# 手动安装依赖
-# Ubuntu/Debian:
-apt-get update
-apt-get install -y curl wget bc sysstat
-
-# CentOS/RHEL:
-yum install -y curl wget bc sysstat
-```
-
-**Q: 磁盘测试速度异常**
-- 确保 /tmp 目录有足够的空间（至少2GB）
-- 某些VPS可能限制了磁盘I/O性能
-
----
-
-## 📊 性能参考标准
-
-### CPU 性能
-- **优秀**: 单核 < 10s, 多核 < 5s
-- **良好**: 单核 < 20s, 多核 < 10s
-- **一般**: 其他情况
-
-### 内存性能
-- **优秀**: > 1000 MB/s
-- **良好**: > 500 MB/s
-- **一般**: < 500 MB/s
-
-### 磁盘 I/O
-- **优秀 (SSD)**: > 500 MB/s
-- **良好**: > 100 MB/s
-- **一般 (HDD)**: < 100 MB/s
-
-### 网络延迟
-- **优秀**: < 50ms
-- **良好**: < 150ms
-- **一般**: > 150ms
-
-### 下载速度
-- **优秀**: > 10 MB/s
-- **良好**: > 5 MB/s
-- **一般**: < 5 MB/s
-
----
-
-## 📜 更新日志
-
-### V1.0 (2025-12-15)
-- 🎉 首次发布
-- ✅ 完整的系统信息检测
-- ✅ CPU、内存、磁盘性能测试
-- ✅ 网络性能和延迟测试
-- ✅ Markdown格式报告生成
-- ✅ 彩色终端输出
-- ✅ 自动依赖安装
-
----
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-### 贡献指南
-
-1. Fork 本仓库
-2. 创建您的特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交您的更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启一个 Pull Request
-
----
-
-## 📄 许可证
-
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
-
----
-
-## 📧 联系我们
-
-- **GitHub**: [@weiruankeji2025](https://github.com/weiruankeji2025)
-- **Email**: support@weiruan.tech (示例邮箱)
-
----
-
-## 🙏 致谢
-
-感谢所有为这个项目做出贡献的开发者！
-
----
-
-<div align="center">
-
-**⭐ 如果这个项目对您有帮助，请给我们一个 Star！⭐**
-
-**威软科技测试脚本 V1.0**
-
-Made with ❤️ by 威软科技
-
-</div>
+[MIT](LICENSE) © weiruankeji2025
